@@ -1,0 +1,364 @@
+{
+  "schema_version": "newsletter.v1",
+  "issue_id": "2026-12-05",
+  "revision": 1,
+  "generated_at": "2026-12-05T12:01:21+02:00",
+  "timezone": "Asia/Jerusalem",
+  "coverage": {
+    "start": "2026-11-29",
+    "end": "2026-12-05"
+  },
+  "title": "Weekly AI & Agentic Systems Digest — November 29–December 5, 2026",
+  "summary": "AWS expanded the production surface for agents across runtime compatibility, sandboxing, non-human identity, external credentials, guardrails, cost attribution, and model routing. It also previewed a Claude-tuned managed-agent service, while Google previewed authoritative mid-conversation instruction and tool changes that preserve Gemini prompt caching.",
+  "developments": [
+    {
+      "id": "agentcore-runtime-x86-strands-box",
+      "title": "AgentCore Runtime adds x86 compatibility and managed Strands Box deployment",
+      "status": "ga",
+      "event_date": "2026-12-01",
+      "availability": "AgentCore Runtime v2 supports x86_64 agents, and the AgentCore CLI can create, test, and deploy Strands Box projects to AgentCore Runtime. Exact regional support should be checked for the target deployment.",
+      "what_changed": "Runtime v2 can run x86_64 agent images without an ARM64 rebuild and adds a build warmup hook, larger per-session compute and memory options, larger images, and supported S3-backed file mounts. AgentCore Runtime also supports Strands Box, which applies Dogwood policies to file paths, commands, HTTP requests, and MCP tool calls inside each isolated session.",
+      "why_it_matters": "Teams can move more existing binary-dependent agents onto the managed runtime while adding an application-level sandbox inside the runtime's session isolation.",
+      "platform_impact": "Build pipelines should publish and test explicit architectures. Sandbox policy should be versioned with the agent, exercised locally and in Runtime, and evaluated together with Gateway credential injection and network controls.",
+      "recommended_action": "Deploy one x86-native agent in Strands Box and replay file, command, HTTP, and MCP allow-and-deny cases under the same policy locally and in AgentCore Runtime.",
+      "watchouts": "x86 compatibility removes a rebuild obstacle but not native-library validation. Strands Box policies add a second enforcement layer whose denials, history-dependent behavior, and credential path need regression tests.",
+      "confidence": "high",
+      "score": 21,
+      "citation_ids": [
+        "src-02",
+        "src-14"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-11-14.html",
+      "new_delta": "Since the November 14 issue covered Runtime v2 becoming the default, Runtime v2 gained x86_64 compatibility and AgentCore added a supported Strands Box path for policy-confined execution."
+    },
+    {
+      "id": "aws-agent-identity-credential-connections",
+      "title": "AWS previews a layered identity and external-credential stack for agents",
+      "status": "preview",
+      "event_date": "2026-12-01",
+      "availability": "IAM Credential Broker, IAM agent and workload identity, and the simplified AgentCore Connections experience are in preview; provider, connector, and regional support varies by capability.",
+      "what_changed": "IAM Credential Broker offers one API surface for OAuth access tokens and API keys to external systems, with machine-to-machine, user-delegated, and on-behalf-of OAuth flows. IAM agent and workload identity gives each non-human caller a verifiable, policy-addressable identity with short-lived SPIFFE-compliant credentials. AgentCore Connections lets administrators approve catalog or public MCP tools once and lets harness developers attach them without directly managing credentials or Gateway resources.",
+      "why_it_matters": "The launches separate who the agent is, which human it may represent, how external credentials are obtained, and which tool actions are approved.",
+      "platform_impact": "Identity architecture now needs distinct records for human delegation, agent or workload identity, AWS role permissions, external token scope, connector action approval, credential rotation, and end-to-end audit correlation.",
+      "recommended_action": "Build one sandbox path from a named agent identity through Credential Broker to an external test system, then attach the same tool through AgentCore Connections and compare policy and audit evidence.",
+      "watchouts": "All three capabilities are previews. A managed token or connector path does not prove least privilege, correct delegated-user semantics, revocation behavior, or complete downstream auditability.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-07",
+        "src-09",
+        "src-17"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-11-28.html",
+      "new_delta": "Since the November 28 issue covered propagation of an initiating identity, AWS added preview primitives for a distinct verifiable agent identity, brokered external credentials, and administrator-approved harness connections."
+    },
+    {
+      "id": "bedrock-stateful-partner-guardrails",
+      "title": "Bedrock adds conversation-aware checks and GA partner guardrail enforcement",
+      "status": "preview",
+      "event_date": "2026-12-01",
+      "availability": "Stateful Bedrock Guardrails is a gated preview. Third-party guardrails in AgentCore Policy are generally available for supported providers and require the customer's provider license and credentials.",
+      "what_changed": "Stateful Guardrails evaluates the current request with the application's system prompt and relevant session history, including checks for prompt attacks spread across turns and security threats in prompts or tool calls. Separately, AgentCore Policy can call supported third-party guardrails and apply an allow-or-deny decision before selected agent actions proceed.",
+      "why_it_matters": "Guardrail enforcement can now use conversational context and can centralize existing security-vendor detectors at the agent policy boundary.",
+      "platform_impact": "Security testing must include multi-turn attacks, malicious tool results, credential-exposure commands, provider timeout and failure behavior, detector-version drift, and evidence linking the detector result to the final policy decision.",
+      "recommended_action": "Replay a labeled multi-turn attack set through stateful checks and one licensed partner guardrail, measuring false positives, blocked tool calls, latency, failure mode, and audit detail.",
+      "watchouts": "The stateful capability is gated preview, while partner integration is GA. Sending session context or agent traffic to a guardrail provider requires a separate data-flow, licensing, availability, and retention review.",
+      "confidence": "high",
+      "score": 21,
+      "citation_ids": [
+        "src-03",
+        "src-13"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-10-24.html",
+      "new_delta": "Since the October 24 issue covered higher-assurance contextual grounding, Bedrock added preview conversation-aware security checks and AgentCore Policy gained GA enforcement using supported third-party guardrails."
+    },
+    {
+      "id": "agentcore-cost-bedrock-smart-routing",
+      "title": "AWS previews agent-level cost attribution and governed smart model routing",
+      "status": "preview",
+      "event_date": "2026-12-01",
+      "availability": "AgentCore Registry and Observability cost views are in preview for supported AgentCore Runtime usage. Bedrock Gateway and smart routing are in gated preview.",
+      "what_changed": "AgentCore added near-real-time estimated costs across agents, sessions, and accounts, including Registry fleet views, trace and span breakdowns, and CloudWatch cost alarms. Bedrock Gateway adds identity-aware model access, spending limits, supported external providers, fallback configuration, request records in customer S3, and smart routing to select a best-fit model per request.",
+      "why_it_matters": "FinOps can move from shared model bills toward agent and workflow attribution, while model selection and budget enforcement move into a managed gateway.",
+      "platform_impact": "Teams need stable agent ownership tags, cost-allocation rules, estimate-to-bill reconciliation, routing traces, quality floors, fallback semantics, and per-identity budgets before using smart routing as a default path.",
+      "recommended_action": "Run a fixed task set through explicit model routes and smart routing, then compare task success, selected route, fallback use, p95 latency, AgentCore estimates, and billed cost.",
+      "watchouts": "The cost views provide estimates, not a replacement for billing reconciliation. Smart routing and Gateway are gated preview, and routing changes can alter quality, safety behavior, latency, residency, and provider coupling.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-11",
+        "src-15"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-10-24.html",
+      "new_delta": "Since the October 24 issue covered fixed primary-and-fallback model routing, AWS added preview agent and fleet cost attribution plus a gated Gateway that combines identity, budgets, external providers, fallbacks, and smart per-request routing."
+    },
+    {
+      "id": "claude-managed-agents-bedrock",
+      "title": "Claude Managed Agents adds a Claude-tuned managed-agent option on Bedrock",
+      "status": "preview",
+      "event_date": "2026-12-01",
+      "availability": "Available in preview. Exact regional, model, quota, and feature support should be confirmed before evaluation.",
+      "what_changed": "AWS and Anthropic introduced a fully managed service for long-running Claude agents that can plan, execute code, call tools, and work through multi-step tasks. AWS operates the service, Anthropic tunes its agent behavior for Claude, agent access uses AWS identities and permissions, and tools and code run in the customer's AWS account.",
+      "why_it_matters": "Bedrock customers now have a Claude-specific managed-agent control plane in addition to the previously previewed OpenAI-based Bedrock Managed Agents and the broader AgentCore stack.",
+      "platform_impact": "Platform selection should compare state ownership, tool execution, identity, approvals, observability, recovery, model portability, data boundaries, quotas, and lifecycle rather than treating all Bedrock managed-agent offerings as interchangeable.",
+      "recommended_action": "Rebuild one bounded long-running workflow in Claude Managed Agents, the existing Bedrock Managed Agents evaluation, and AgentCore; compare the same failure and recovery cases.",
+      "watchouts": "This is a preview and a Claude-tuned service. The launch announcement does not establish parity, migration compatibility, or shared state with Bedrock Managed Agents or AgentCore.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-18"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-10-03.html",
+      "new_delta": "The October 3 issue covered the OpenAI-based Bedrock Managed Agents preview; AWS now offers a separate Claude-tuned managed-agent preview, widening the control-plane comparison rather than replacing the earlier service."
+    },
+    {
+      "id": "gemini-mid-conversation-system-updates",
+      "title": "Gemini API previews authoritative mid-conversation instruction and tool changes",
+      "status": "preview",
+      "event_date": "2026-12-03",
+      "availability": "Available in preview through the Gemini Interactions API.",
+      "what_changed": "Developers can add a system_input step at any turn to change system instructions or available tools while referencing the prior interaction. The new instruction retains system-level authority over user messages, and earlier conversation turns remain in the prompt cache instead of being reprocessed.",
+      "why_it_matters": "Long-running agents can adapt rules, permissions, and tool inventories without weakening instructions into user messages or invalidating the cached conversation.",
+      "platform_impact": "Instruction and tool-set changes become privileged runtime events that need authorization, versioning, audit logs, replay tests, and explicit handling of in-flight plans based on earlier permissions.",
+      "recommended_action": "Prototype a role change and tool revocation midway through a cached session, then verify authority, cache behavior, stale-plan handling, latency, and cost against the current restart approach.",
+      "watchouts": "The feature is preview-only. Preserving cache does not resolve policy conflicts, stale assumptions, or unsafe actions already planned before a tool or instruction change.",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-21"
+      ],
+      "prior_issue": null,
+      "new_delta": "New preview capability for changing authoritative instructions and tools during an existing cached Gemini interaction."
+    }
+  ],
+  "devops_impacts": [
+    {
+      "area": "deployment",
+      "text": "Agent build and release pipelines should declare CPU architecture and sandbox policy explicitly, then replay the same confinement tests locally and on AgentCore Runtime.",
+      "citation_ids": [
+        "src-02",
+        "src-14"
+      ]
+    },
+    {
+      "area": "security",
+      "text": "Model the human, agent, AWS role, external token, connector action, and guardrail decision as separate identities or policy facts rather than one generic service credential.",
+      "citation_ids": [
+        "src-07",
+        "src-09",
+        "src-17",
+        "src-13"
+      ]
+    },
+    {
+      "area": "governance",
+      "text": "Conversation-aware and partner guardrails require policy-version evidence, multi-turn adversarial tests, provider data-flow review, and defined behavior when an external detector is unavailable.",
+      "citation_ids": [
+        "src-03",
+        "src-13"
+      ]
+    },
+    {
+      "area": "cost",
+      "text": "Reconcile agent and span estimates with billing records, and evaluate smart routing on completed-task quality and cost rather than accepting request-level savings alone.",
+      "citation_ids": [
+        "src-11",
+        "src-15"
+      ]
+    },
+    {
+      "area": "architecture",
+      "text": "Managed-agent and dynamic-session control planes now differ by model tuning, state, tool execution, identity, and instruction lifecycle; use one frozen comparison contract before standardizing.",
+      "citation_ids": [
+        "src-18",
+        "src-21"
+      ]
+    }
+  ],
+  "bring_to_work": [
+    {
+      "title": "x86 sandbox deployment proof",
+      "what": "Move one x86-native agent into Strands Box on AgentCore Runtime and test the policy boundary end to end.",
+      "fit": "Direct fit for AgentCore teams blocked by ARM64 dependencies or seeking in-runtime command, file, network, and MCP controls.",
+      "effort": "medium",
+      "next_step": "Freeze representative allow-and-deny cases, deploy the same policy locally and in Runtime, and compare behavior, logs, startup, and credential exposure.",
+      "citation_ids": [
+        "src-02",
+        "src-14"
+      ]
+    },
+    {
+      "title": "Agent identity chain proof",
+      "what": "Exercise a named agent identity, delegated user context, brokered external token, and approved connector action in one trace.",
+      "fit": "Direct fit for agents that cross AWS and SaaS boundaries or act for both workloads and users.",
+      "effort": "high",
+      "next_step": "Use a sandbox tenant to test issuance, scope, renewal, revocation, denied actions, CloudTrail attribution, and downstream audit records.",
+      "citation_ids": [
+        "src-07",
+        "src-09",
+        "src-17"
+      ]
+    },
+    {
+      "title": "Multi-turn guardrail replay",
+      "what": "Compare stateful Bedrock checks with one licensed third-party detector on a labeled adversarial conversation set.",
+      "fit": "Useful for agents whose risk emerges across turns, tool results, commands, or external destinations.",
+      "effort": "medium",
+      "next_step": "Measure false positives, attack detection, blocked tool calls, provider latency, timeout behavior, and decision evidence before enabling enforcement.",
+      "citation_ids": [
+        "src-03",
+        "src-13"
+      ]
+    },
+    {
+      "title": "Routing and cost reconciliation bake-off",
+      "what": "Compare explicit model selection, fallback routing, and smart routing using AgentCore's new agent and trace cost views.",
+      "fit": "Direct fit for multi-model Bedrock estates with shared budgets or unclear per-agent spend.",
+      "effort": "medium",
+      "next_step": "Replay a fixed task set and record quality, route, fallback, latency, estimated span cost, billing records, and budget-alarm behavior.",
+      "citation_ids": [
+        "src-11",
+        "src-15"
+      ]
+    },
+    {
+      "title": "Long-running control-plane comparison",
+      "what": "Evaluate Claude Managed Agents against the existing managed-agent or AgentCore path, including a mid-session rule-change scenario inspired by Gemini.",
+      "fit": "Useful for teams choosing a control plane for long-running coding, operations, research, or audit workflows.",
+      "effort": "high",
+      "next_step": "Run the same ten scenarios for state recovery, tool revocation, identity, approvals, traces, data boundaries, portability, and operator effort.",
+      "citation_ids": [
+        "src-18",
+        "src-21"
+      ]
+    }
+  ],
+  "watchouts": [
+    {
+      "text": "IAM Credential Broker, IAM agent and workload identity, and AgentCore Connections are previews; do not make them a sole production credential path without fallback and revocation tests.",
+      "citation_ids": [
+        "src-07",
+        "src-09",
+        "src-17"
+      ]
+    },
+    {
+      "text": "Stateful Guardrails is gated preview, but third-party guardrails in AgentCore Policy are GA; track the two support and change-management lifecycles separately.",
+      "citation_ids": [
+        "src-03",
+        "src-13"
+      ]
+    },
+    {
+      "text": "Third-party guardrails require provider licenses and credentials and introduce an external decision dependency plus a separate data-handling review.",
+      "citation_ids": [
+        "src-13"
+      ]
+    },
+    {
+      "text": "AgentCore cost visibility reports estimates, while Bedrock Gateway smart routing is gated preview; reconcile estimates and independently test route quality, fallback, and residency behavior.",
+      "citation_ids": [
+        "src-11",
+        "src-15"
+      ]
+    },
+    {
+      "text": "Claude Managed Agents and Gemini mid-conversation updates are previews; neither announcement establishes production stability, cross-control-plane migration, or safe handling of stale in-flight plans.",
+      "citation_ids": [
+        "src-18",
+        "src-21"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "src-02",
+      "title": "Amazon Bedrock AgentCore runtime adds x86 support",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/",
+      "published_at": "2026-11-29",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-03",
+      "title": "Amazon Bedrock Guardrails announces stateful guardrails in gated preview",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/",
+      "published_at": "2026-11-29",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-07",
+      "title": "AWS announces the public preview of AWS IAM Credential Broker",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview/",
+      "published_at": "2026-11-29",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-09",
+      "title": "Simplified external tool integration for AgentCore harness is now available in preview",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/",
+      "published_at": "2026-11-29",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-11",
+      "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-13",
+      "title": "Amazon Bedrock AgentCore now brings third-party guardrails to AgentCore policy",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-14",
+      "title": "Amazon Bedrock AgentCore runtime now supports Strands Box",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-15",
+      "title": "Amazon Bedrock Gateway and smart routing are now available in gated preview",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-17",
+      "title": "AWS IAM announces support for agent and workload identity (preview)",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-18",
+      "title": "Claude Managed Agents for Amazon Bedrock is now available in preview",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+      "published_at": "2026-12-01",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-21",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "published_at": "2026-12-03",
+      "source_type": "primary"
+    }
+  ],
+  "telegram_text": "# Weekly AI & Agentic Systems Digest — November 29–December 5, 2026\n\nAWS expanded the production surface for agents across runtime compatibility, sandboxing, non-human identity, external credentials, guardrails, cost attribution, and model routing. Google added a preview mechanism for changing Gemini system instructions and tools during a cached conversation.\n\n## What changed\n\n**1. [AgentCore Runtime added x86 and Strands Box support](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support/).** *Shipped — GA.* Runtime v2 can run x86_64 agent images without an ARM64 rebuild and adds a warmup hook, larger session resources, larger images, and supported S3-backed file mounts.[2] AgentCore can also create, test, and deploy Strands Box projects whose Dogwood policies inspect file paths, commands, HTTP requests, and MCP tool calls inside each isolated session.[14]\n\nThe material delta from November 14 is operational: Runtime v2 was then becoming the default; it can now accept more existing binary-dependent workloads and add an application sandbox inside the managed runtime.[2][14]\n\n**2. [AWS previewed a layered identity and credential path for agents](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/).** IAM Credential Broker provides one API surface for OAuth tokens and API keys, including machine, user-delegated, and on-behalf-of flows.[7] IAM agent and workload identity gives each non-human caller a verifiable, policy-addressable identity with short-lived SPIFFE-compliant credentials.[17] AgentCore Connections lets administrators approve catalog or public MCP tools and lets harness developers attach them without directly managing credentials or Gateway resources.[9]\n\nThis moves beyond last week's identity propagation story: teams can now separate the initiating human, the agent or workload identity, the AWS role, the external token, and the approved tool action.[7][17][9]\n\n**3. [Bedrock added stateful and partner guardrail paths](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/).** *Stateful checks — gated preview; third-party integration — GA.* Stateful Guardrails evaluates a request with the system prompt and relevant history, including prompt attacks spread across turns and threats in prompts or tool calls.[3] AgentCore Policy can call supported third-party guardrails and apply allow-or-deny policy before selected actions proceed.[13]\n\nCompared with the October 24 grounding update, this is a security-policy expansion: conversation context and existing security-vendor detectors can participate in enforcement, not only answer-grounding assessment.[3][13]\n\n**4. [Agent economics and routing gained managed controls](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/).** *Preview.* AgentCore added near-real-time estimated costs across agents, sessions, accounts, traces, and spans, plus fleet views and CloudWatch cost alarms.[11] Bedrock Gateway adds identity-aware model access, spending limits, external-provider routes, fallbacks, S3 request records, and smart routing to a best-fit model.[15]\n\nThe October 24 issue covered fixed primary-and-fallback routing; this week's delta is per-agent cost attribution plus a gated gateway that combines identity, budgets, fallbacks, external providers, and dynamic route selection.[11][15]\n\n**5. [Claude Managed Agents for Bedrock entered preview](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/).** AWS operates the service, Anthropic tunes the agent behavior for Claude, access uses AWS identities, and agent tools and code run in the customer's AWS account.[18] It targets long-running agents that plan, execute code, call tools, and complete multi-step work.[18]\n\nThis is a comparative delta from October 3's OpenAI-based Bedrock Managed Agents preview: AWS now has a separate Claude-tuned managed-agent option, widening the control-plane evaluation rather than replacing the earlier service.[18]\n\n**6. [Gemini can change system instructions and tools mid-conversation](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/).** *Preview.* Through the Interactions API, a system_input step can update authoritative instructions or the tool set while referencing the previous interaction; earlier turns remain cached.[21] This avoids weakening a new rule into a user message or reprocessing the full history after every tool change.[21]\n\n## DevOps / platform impact\n\n- Declare CPU architecture and sandbox policy in the release contract, then run the same confinement suite locally and in AgentCore Runtime.[2][14]\n- Record human delegation, agent identity, role permissions, token scope, connector approval, and guardrail outcome as separate facts in one trace.[7][17][9]\n- Test multi-turn attacks, malicious tool results, partner-detector failure, and the final allow-or-deny evidence before enabling enforcement.[3][13]\n- Reconcile AgentCore estimates with billing records, and judge smart routing by completed-task quality, latency, and cost rather than request price alone.[11][15]\n- Compare managed-agent control planes on state, tools, identity, approvals, recovery, data boundaries, portability, and instruction lifecycle.[18][21]\n\n## Bring to work\n\n1. **x86 sandbox proof — medium effort.** Deploy one x86-native agent in Strands Box; replay file, command, HTTP, and MCP allow-and-deny cases locally and in Runtime.[2][14]\n2. **Identity-chain proof — high effort.** Use a sandbox tenant to trace a named agent through delegated context, a brokered token, and an approved connector action; test renewal, revocation, denial, and audit attribution.[7][17][9]\n3. **Multi-turn guardrail replay — medium effort.** Compare stateful checks and one licensed partner detector on a labeled attack set; measure false positives, blocked tools, latency, timeout behavior, and evidence.[3][13]\n4. **Routing-cost bake-off — medium effort.** Replay fixed tasks through explicit routes, fallback, and smart routing; record selected model, quality, p95 latency, estimated span cost, billed cost, and alarms.[11][15]\n5. **Control-plane comparison — high effort.** Run the same long-running workflow and failure cases in Claude Managed Agents and the current AgentCore or managed-agent path, including a mid-session tool revocation scenario.[18][21]\n\n## Watchouts\n\n- Credential Broker, agent and workload identity, and AgentCore Connections are previews; test fallback, revocation, and downstream audit completeness.[7][17][9]\n- Stateful Guardrails is gated preview, while third-party guardrails in AgentCore Policy are GA; manage them as separate service lifecycles.[3][13]\n- Partner guardrails require provider licenses and credentials and add an external decision and data-flow dependency.[13]\n- AgentCore costs are estimates, and smart routing is gated preview; verify billing reconciliation, route quality, fallback, and residency behavior.[11][15]\n- Claude Managed Agents and Gemini's mid-conversation updates are previews; neither announcement proves migration compatibility or safe handling of plans created under earlier permissions.[18][21]\n\n## Sources\n\n[2] https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-x86-support\n[3] https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview\n[7] https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam-credential-broker-preview\n[9] https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview\n[11] https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility\n[13] https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails\n[14] https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box\n[15] https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview\n[17] https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity\n[18] https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview\n[21] https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates\n\nWeb publication: published and verified."
+}

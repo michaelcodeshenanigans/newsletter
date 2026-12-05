@@ -2,6 +2,18 @@
   "version": 1,
   "issues": [
     {
+      "issue_id": "2026-12-05",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 29–December 5, 2026",
+      "coverage": {
+        "start": "2026-11-29",
+        "end": "2026-12-05"
+      },
+      "published_at": "2026-12-05T12:01:21+02:00",
+      "path": "issues/2026-12-05.md",
+      "content_hash": "8784c240bbdff4d225b62ed3ca5e6b1903a77f351fe99748ca18bd40303ea3bf"
+    },
+    {
       "issue_id": "2026-11-28",
       "revision": 1,
       "title": "Weekly AI & Agentic Systems Digest — November 22–28, 2026",
