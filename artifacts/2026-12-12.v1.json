@@ -1,0 +1,309 @@
+{
+  "schema_version": "newsletter.v1",
+  "issue_id": "2026-12-12",
+  "revision": 1,
+  "generated_at": "2026-12-12T12:00:00+02:00",
+  "timezone": "Asia/Jerusalem",
+  "coverage": {
+    "start": "2026-12-06",
+    "end": "2026-12-12"
+  },
+  "title": "Weekly AI & Agentic Systems Digest — December 6–12, 2026",
+  "summary": "AWS moved several agent capabilities from architecture diagrams into managed runtime controls: native Bedrock web grounding, stable failure-pattern tracking, agent-mediated commerce, a new OpenAI model, and Japan-resident Claude inference. Google also broadened its Gemini enterprise agent, raising the comparison bar for managed agent control planes and model choice.",
+  "developments": [
+    {
+      "id": "bedrock-web-search-runtime",
+      "title": "Bedrock adds native web search to the standard runtime endpoint",
+      "status": "ga",
+      "event_date": "2026-12-07",
+      "availability": "Generally available through US and Global cross-Region inference profiles for OpenAI GPT frontier models supported on Bedrock.",
+      "what_changed": "AWS made Web Search available on the bedrock-runtime endpoint, so OpenAI GPT applications can add server-side web grounding without moving to bedrock-mantle. The tool supports domain filters, user location, six languages, semantic snippets, citations, and cross-Region inference.",
+      "why_it_matters": "Teams can keep web retrieval, model invocation, authorization, and CloudTrail logging inside the Bedrock request path instead of operating a separate search connector for supported workloads.",
+      "platform_impact": "The retrieval boundary becomes an AWS-managed model tool. Evaluation must cover source quality, freshness, citation correctness, domain filtering, prompt injection in retrieved material, profile routing, and the difference between source-Region logging and inference-Region execution.",
+      "recommended_action": "Replay one existing grounded-answer workload through native Web Search and the current retrieval stack, comparing answer support, blocked domains, latency, request cost, and audit evidence.",
+      "watchouts": "The launch is limited to supported OpenAI GPT frontier models and US or Global inference profiles. AWS returns semantic snippets rather than raw pages, so applications that require full-page evidence may still need a separate fetch path.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-02"
+      ],
+      "prior_issue": null,
+      "new_delta": "Web Search already worked through bedrock-mantle; the in-window change adds it to bedrock-runtime and cross-Region inference."
+    },
+    {
+      "id": "agentcore-continuous-insights",
+      "title": "AgentCore continuous insights tracks recurring agent failures across releases",
+      "status": "ga",
+      "event_date": "2026-12-10",
+      "availability": "Enabled per account and Region through the Agent Insight Store; requires online evaluation with the built-in Failure Analysis evaluator.",
+      "what_changed": "AgentCore optimization now maintains persistent failure-insight IDs and names as evaluated sessions arrive. It assigns recurring failures to existing insights, creates a new insight when a distinct pattern accumulates, and records affected-session counts, last-seen time, samples, root causes, and suggested fixes.",
+      "why_it_matters": "This turns evaluation output into a time series that can show whether a prompt, model, or tool release reduced a known failure or introduced a new one.",
+      "platform_impact": "Release pipelines can use stable failure categories as regression signals, but the categorization itself is model-derived and should not become an automatic deployment gate without labeled validation and trace-level sampling.",
+      "recommended_action": "Enable the insight store in a non-production Region for one agent, seed known failure classes, deploy one controlled change, and measure category stability, detection lag, false grouping, and whether the intended failure rate declines.",
+      "watchouts": "The insight store starts disabled, requires Failure Analysis online evaluation, and uses an AWS-owned encryption key unless a customer-managed KMS key is selected at initial enablement. Insights had no additional charge at launch, but evaluation and supporting telemetry still have costs.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-04"
+      ],
+      "prior_issue": null,
+      "new_delta": "Batch insights existed previously; the in-window change gives recurring failure types stable identities and continuous updates."
+    },
+    {
+      "id": "agentcore-agentic-commerce",
+      "title": "AgentCore payments expands from API purchases to in-conversation commerce",
+      "status": "ga",
+      "event_date": "2026-12-09",
+      "availability": "Stripe, PayPal, and Amazon Pay are supported at launch; later pre-approved charges are initially limited to Stripe.",
+      "what_changed": "AWS expanded AgentCore payments so shopping agents can complete buyer-approved checkout with Stripe, PayPal, or Amazon Pay. The service keeps provider credentials outside the agent, uses hosted payment forms, binds payment to a signed approval record, and supports immediate capture, capture at fulfillment, and bounded later charging.",
+      "why_it_matters": "Payment becomes a governed agent tool with explicit human authorization, idempotent intent tracking, spend controls, policy checks, and traceability rather than an unrestricted action hidden behind a generic connector.",
+      "platform_impact": "Commerce agents now need transaction-state recovery, approval-expiry handling, replay protection, refund and dispute ownership, webhook reconciliation, and evidence retention across AgentCore and the payment provider.",
+      "recommended_action": "Build a sandbox purchase flow with a fixed cart and low limit; test cart mutation, duplicate callbacks, expired approval, split fulfillment, denial policy, provider outage, refund, and trace-to-payment reconciliation.",
+      "watchouts": "Merchants retain their provider relationships and existing fraud, refund, and dispute processes. Treat vendor efficiency and conversion claims as unverified until reproduced under your own flow and compliance requirements.",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-03"
+      ],
+      "prior_issue": null,
+      "new_delta": "AgentCore payments was already GA for agents buying APIs, MCP servers, and content; the in-window expansion adds merchant checkout and three consumer payment providers."
+    },
+    {
+      "id": "openai-gpt-6-3-astra-bedrock",
+      "title": "OpenAI GPT-6.3 Astra becomes generally available on Bedrock",
+      "status": "ga",
+      "event_date": "2026-12-11",
+      "availability": "Available through supported Bedrock APIs and the console; exact Regions, endpoints, features, inference profiles, and pricing depend on Bedrock documentation.",
+      "what_changed": "AWS added OpenAI GPT-6.3 Astra, the successor to GPT-6.2 Astra, as a generally available Bedrock model for coding, visual design, document and data analysis, and other sustained professional workflows. AWS says it is designed to carry context across revisions and complete complex work with less detailed direction.",
+      "why_it_matters": "Bedrock teams gain another high-capability model behind the same IAM, governance, usage monitoring, and invocation-audit boundary, but vendor claims do not establish task quality or cost advantage for a particular workload.",
+      "platform_impact": "Model routers and evaluation suites should treat GPT-6.3 as a new behavior and cost profile, not a drop-in version bump. Long-context revisions, tool use, refusal behavior, latency, and token consumption need replay testing.",
+      "recommended_action": "Run the current GPT-6.2 task suite against GPT-6.3 with fixed prompts and tools; compare completed-task quality, revisions needed, p95 latency, token usage, safety outcomes, and Bedrock feature compatibility.",
+      "watchouts": "The announcement does not enumerate Regions, prices, quotas, or every supported Bedrock feature. Verify those before production planning and do not infer lower total cost from the vendor's token-efficiency positioning.",
+      "confidence": "high",
+      "score": 18,
+      "citation_ids": [
+        "src-05"
+      ],
+      "prior_issue": null,
+      "new_delta": "This is the first Bedrock availability of GPT-6.3 Astra and a model-generation change from GPT-6.2 Astra."
+    },
+    {
+      "id": "claude-sonnet-5-5-japan-cri",
+      "title": "Claude Sonnet 5.5 gains Japan-only cross-Region inference",
+      "status": "ga",
+      "event_date": "2026-12-07",
+      "availability": "The jp.anthropic.claude-sonnet-5-5 profile is available from Asia Pacific (Tokyo) and Asia Pacific (Osaka), with processing kept within Japan.",
+      "what_changed": "Bedrock can now route Claude Sonnet 5.5 requests between Tokyo and Osaka through a Japan geographic inference profile while keeping customer data and inference processing in Japan. The profile is separate from Global cross-Region inference.",
+      "why_it_matters": "Teams with Japanese residency requirements can use multi-Region capacity for this model without accepting global inference routing.",
+      "platform_impact": "Residency architecture must distinguish the source Region, allowed inference Regions, logs, network paths, backups, and every downstream tool or retrieval service; a compliant model route does not make the entire agent workflow Japan-resident.",
+      "recommended_action": "For a Japan-scoped workload, map every data hop and run failover and quota tests from Tokyo and Osaka using the geographic profile before treating it as a resilience control.",
+      "watchouts": "The source establishes inference processing and customer-data residency for the profile, not end-to-end residency for tools, observability exports, memory stores, or external APIs.",
+      "confidence": "high",
+      "score": 17,
+      "citation_ids": [
+        "src-01"
+      ],
+      "prior_issue": null,
+      "new_delta": "Claude Sonnet 5.5 was already available through Bedrock; the in-window delta is Japan geographic cross-Region inference."
+    },
+    {
+      "id": "google-gemini-business-agent-expansion",
+      "title": "Google broadens the Gemini enterprise agent and multi-model control plane",
+      "status": "limited",
+      "event_date": "2026-12-11",
+      "availability": "Gemini Enterprise is broadly available; Gemini Business expands to customers in 17 countries and markets, with availability and features varying by product and market.",
+      "what_changed": "Google expanded its Gemini agent across Gemini Enterprise and Gemini Business, added agent-building access in Workspace, and positioned the enterprise control plane to compare and deploy Gemini, Anthropic, OpenAI, and other models. Workspace users can create reusable agents called Minis and use an expanded connector library.",
+      "why_it_matters": "The competitive baseline for a managed agent platform now includes a business-facing builder, reusable agents, enterprise connectors, and multi-provider model choice under one administrative surface.",
+      "platform_impact": "Bedrock-centered teams should compare control planes on identity propagation, connector approval, data boundaries, model portability, evaluation, audit evidence, and revocation—not on the number of models or connectors alone.",
+      "recommended_action": "Use one cross-SaaS workflow to compare Gemini's control plane with the current Bedrock or AgentCore path, scoring least privilege, approval steps, trace completeness, model substitution, rollback, and regional data handling.",
+      "watchouts": "Google's sources mix Gemini Enterprise, Gemini Business, Workspace, and partner-model capabilities. Confirm the exact edition, market, connector, model, and administrative control before assuming a feature is available to a given tenant.",
+      "confidence": "high",
+      "score": 17,
+      "citation_ids": [
+        "src-06",
+        "src-07",
+        "src-08"
+      ],
+      "prior_issue": null,
+      "new_delta": "The in-window update broadens market access and agent-building surfaces while making multi-provider model choice a more explicit part of Google's enterprise agent platform."
+    }
+  ],
+  "devops_impacts": [
+    {
+      "area": "architecture",
+      "text": "Native web search and payment checkout reduce custom integration code, but they move critical retrieval and transaction semantics into managed tools whose failure modes, policy boundaries, and evidence formats must be tested explicitly.",
+      "citation_ids": [
+        "src-02",
+        "src-03"
+      ]
+    },
+    {
+      "area": "observability",
+      "text": "Stable AgentCore failure insights can become a release-level operational signal if teams retain trace samples and validate grouping accuracy instead of trusting generated root-cause labels blindly.",
+      "citation_ids": [
+        "src-04"
+      ]
+    },
+    {
+      "area": "governance",
+      "text": "Model choice is widening inside both AWS and Google control planes; policy must bind model, Region, tool set, delegated identity, and data class rather than treating a gateway endpoint as the full governance boundary.",
+      "citation_ids": [
+        "src-05",
+        "src-06",
+        "src-08"
+      ]
+    },
+    {
+      "area": "data-residency",
+      "text": "Japan geographic inference is useful only when the rest of the workflow—retrieval, memory, logs, tools, and external APIs—is mapped to the same residency objective.",
+      "citation_ids": [
+        "src-01"
+      ]
+    }
+  ],
+  "bring_to_work": [
+    {
+      "title": "Grounded-search bake-off",
+      "what": "Compare Bedrock native Web Search with the existing search and fetch path on a fixed set of freshness, citation, injection, and domain-filter cases.",
+      "fit": "Direct fit for OpenAI GPT workloads already using bedrock-runtime; indirect for other model families.",
+      "effort": "medium",
+      "next_step": "Select 30 representative questions and record supported-claim rate, citation validity, p95 latency, blocked-domain behavior, and cost per completed answer.",
+      "citation_ids": [
+        "src-02"
+      ]
+    },
+    {
+      "title": "Continuous-failure regression proof",
+      "what": "Test whether AgentCore continuous insights preserves meaningful failure identities across a controlled prompt, tool, or model change.",
+      "fit": "Strong fit for production AgentCore agents already emitting traces and using online evaluation.",
+      "effort": "medium",
+      "next_step": "Seed three known failures, introduce one new failure, deploy a fix, and measure grouping stability, discovery lag, and change in affected-session counts.",
+      "citation_ids": [
+        "src-04"
+      ]
+    },
+    {
+      "title": "Payment authorization threat model",
+      "what": "Exercise the entire buyer-approval and payment-intent lifecycle, including state recovery and provider callbacks.",
+      "fit": "Direct fit only for commerce agents; the approval, signing, idempotency, and policy patterns transfer to other high-impact agent actions.",
+      "effort": "high",
+      "next_step": "Implement a sandbox checkout with a strict limit and test cart mutation, replay, timeout, provider outage, partial fulfillment, refund, and audit reconstruction.",
+      "citation_ids": [
+        "src-03"
+      ]
+    },
+    {
+      "title": "Model and control-plane comparison",
+      "what": "Evaluate GPT-6.3 and Google's expanded enterprise agent surface against current model-routing and agent-governance assumptions.",
+      "fit": "Useful for Bedrock teams deciding where portability is real, where connectors or model features are coupled, and which controls remain external.",
+      "effort": "high",
+      "next_step": "Run one long-running cross-SaaS workflow through both environments and score task quality, tool control, delegated identity, auditability, rollback, residency, and cost.",
+      "citation_ids": [
+        "src-05",
+        "src-06",
+        "src-08"
+      ]
+    }
+  ],
+  "watchouts": [
+    {
+      "text": "Bedrock Web Search is model- and inference-profile-specific; verify evidence access, prompt-injection defenses, pricing, and whether snippets are sufficient for audit or regulatory review.",
+      "citation_ids": [
+        "src-02"
+      ]
+    },
+    {
+      "text": "AgentCore payment controls do not replace merchant fraud, refund, dispute, compliance, or reconciliation processes; test signed approvals and idempotency under failure and replay.",
+      "citation_ids": [
+        "src-03"
+      ]
+    },
+    {
+      "text": "Continuous insights depends on online evaluation and model-derived grouping. Validate categories against labeled traces before using them as automated release gates.",
+      "citation_ids": [
+        "src-04"
+      ]
+    },
+    {
+      "text": "GPT-6.3 and Gemini platform claims come from vendor announcements. Reproduce quality, efficiency, portability, and governance assumptions on representative internal tasks.",
+      "citation_ids": [
+        "src-05",
+        "src-06",
+        "src-08"
+      ]
+    },
+    {
+      "text": "A geographic inference profile constrains model processing, not every service or third-party dependency in an agent workflow.",
+      "citation_ids": [
+        "src-01"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "src-01",
+      "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+      "published_at": "2026-12-07",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-02",
+      "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+      "published_at": "2026-12-07",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-03",
+      "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+      "publisher": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+      "published_at": "2026-12-09",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-04",
+      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+      "publisher": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "published_at": "2026-12-10",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-05",
+      "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "published_at": "2026-12-11",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-06",
+      "title": "A new era of Gemini: Expanding agent capabilities for every business",
+      "publisher": "Google",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "published_at": "2026-12-11",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-07",
+      "title": "Introducing the Gemini agent and Minis in Google Workspace",
+      "publisher": "Google Workspace",
+      "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace?hl=en",
+      "published_at": "2026-12-11",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-08",
+      "title": "What's new with Gemini Agent: comparing models and expanding agent building",
+      "publisher": "Google Cloud",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "published_at": "2026-12-11",
+      "source_type": "primary"
+    }
+  ],
+  "telegram_text": "# Weekly AI & Agentic Systems Digest — December 6–12, 2026\n\nAWS moved several agent capabilities into managed runtime controls: native Bedrock web grounding, stable failure-pattern tracking, governed commerce, a new OpenAI model, and Japan-resident Claude inference. Google broadened its enterprise agent, raising the comparison bar for managed agent control planes.\n\n## What changed\n\n**1. [Bedrock adds native web search to the standard runtime endpoint](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/).** *Shipped — GA.* OpenAI GPT applications can add server-side web grounding on `bedrock-runtime` without switching to `bedrock-mantle`. The tool supports domain filtering, user location, six languages, citations, and US or Global cross-Region inference.[2]\n\nThis can remove a separate search connector for supported workloads, but changes the test boundary: evaluate freshness, source quality, citation validity, retrieved-content injection, profile routing, latency, and cost. Semantic snippets may not satisfy workflows that need full-page evidence.[2]\n\n**2. [AgentCore continuous insights tracks recurring failures across releases](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/).** *Shipped — GA.* AgentCore optimization now keeps stable failure-insight IDs and names, assigns new sessions to recurring patterns, creates insights for emerging patterns, and tracks counts, samples, root causes, and suggested fixes.[4]\n\nThis turns evaluation output into a release time series: teams can see whether a prompt, tool, or model change reduced a known failure or created a new one. The insight store is opt-in and requires online evaluation with the built-in Failure Analysis evaluator.[4]\n\n**3. [AgentCore payments expands to in-conversation commerce](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/).** *Shipped — GA.* Shopping agents can complete buyer-approved checkout through Stripe, PayPal, or Amazon Pay. AgentCore keeps provider credentials outside the agent, uses hosted payment forms, binds payment to a signed approval, and supports immediate, fulfillment-time, or bounded later capture.[3]\n\nThe operational problem is transaction integrity, not just tool calling: design for approval expiry, cart mutation, replay, duplicate callbacks, provider outages, refunds, disputes, webhook reconciliation, and trace-to-payment evidence.[3]\n\n**4. [OpenAI GPT-6.3 Astra becomes generally available on Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/).** *Shipped — GA.* AWS added GPT-6.3 Astra for coding, visual design, document and data analysis, and sustained professional workflows. AWS says it carries context across revisions and needs less detailed direction than GPT-6.2.[5]\n\nTreat it as a new behavior and cost profile, not a drop-in bump. Replay long-context, tool-use, refusal, latency, token, and completed-task evaluations. The announcement does not enumerate every Region, feature, quota, or price.[5]\n\n**5. [Claude Sonnet 5.5 gains Japan-only cross-Region inference](https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/).** *Shipped — GA.* The `jp.anthropic.claude-sonnet-5-5` profile routes between Tokyo and Osaka while keeping inference processing and customer data in Japan.[1]\n\nThat helps with Japanese residency and capacity requirements, but it does not make an entire agent workflow Japan-resident. Retrieval, memory, logs, tools, backups, and external APIs still need a complete data-flow review.[1]\n\n**6. [Google broadens the Gemini enterprise agent and multi-model control plane](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/).** *Shipped — limited by product and market.* Google expanded its Gemini agent across Enterprise and Business, added Workspace agent building and reusable Minis, and made multi-provider model comparison a more explicit control-plane capability.[6][7][8]\n\nFor Bedrock teams, the signal is architectural: compare platforms on delegated identity, connector approval, model portability, trace evidence, revocation, and regional data handling—not connector or model counts alone.[6][8]\n\n## DevOps / platform impact\n\n- Treat managed search and payments as critical dependencies with explicit failure, policy, evidence, and rollback tests.[2][3]\n- Use stable AgentCore failure categories as regression signals only after validating grouping accuracy against labeled traces.[4]\n- Bind policy to model, Region, tool set, delegated identity, and data class; a gateway endpoint is not the full governance boundary.[1][5][8]\n- Preserve transaction and evaluation evidence across releases so incidents can be reconstructed from user approval to tool execution and outcome.[3][4]\n\n## Bring to work\n\n1. **Grounded-search bake-off — medium effort.** Compare native Web Search with the current retrieval path on 30 freshness, citation, injection, and domain-filter cases; record supported-claim rate, p95 latency, and cost.[2]\n2. **Continuous-failure regression proof — medium effort.** Seed three known failures, introduce one new failure, deploy a fix, and measure insight stability, discovery lag, and affected-session counts.[4]\n3. **Payment authorization threat model — high effort.** Build a low-limit sandbox checkout and test cart mutation, replay, timeout, split fulfillment, refund, provider outage, and audit reconstruction.[3]\n4. **Model/control-plane comparison — high effort.** Run one long-running cross-SaaS workflow through Bedrock and Gemini; score task quality, tool control, identity, rollback, residency, auditability, and cost.[5][6][8]\n\n## Watchouts\n\n- Web Search is limited to supported OpenAI GPT models and US or Global inference profiles; confirm pricing and whether snippets satisfy evidence-retention requirements.[2]\n- AgentCore payments does not replace merchant fraud, refund, dispute, compliance, or reconciliation processes.[3]\n- Continuous insights uses model-derived grouping; do not make it an automatic release gate before labeled validation.[4]\n- Reproduce vendor model-quality, efficiency, and portability claims on representative internal tasks.[5][6][8]\n- Geographic model routing does not constrain every downstream service or third party.[1]\n\n## Sources\n\n[1] https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/\n[2] https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/\n[3] https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/\n[4] https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/\n[5] https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/\n[6] https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/\n[7] https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace?hl=en\n[8] https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent\n\nWeb publication: published and verified."
+}
