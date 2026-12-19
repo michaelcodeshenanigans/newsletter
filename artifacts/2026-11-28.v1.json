@@ -1,0 +1,350 @@
+{
+  "schema_version": "newsletter.v1",
+  "issue_id": "2026-11-28",
+  "revision": 1,
+  "generated_at": "2026-11-28T12:05:13+02:00",
+  "timezone": "Asia/Jerusalem",
+  "coverage": {
+    "start": "2026-11-22",
+    "end": "2026-11-28"
+  },
+  "title": "Weekly AI & Agentic Systems Digest — November 22–28, 2026",
+  "summary": "AWS pushed agent infrastructure toward governed production operations: WAF gained AI endpoint discovery and inspection, Bedrock added a common enrollment API for provider trust programs, IAM extended identity propagation, and HyperPod received coordinated reliability and observability controls.",
+  "developments": [
+    {
+      "id": "aws-waf-ai-security",
+      "title": "AWS WAF adds discovery and protection for LLM, MCP, and A2A endpoints",
+      "status": "ga",
+      "event_date": "2026-11-23",
+      "availability": "API Portal is available in 32 AWS Regions. AI Security is available in seven listed Regions; Bedrock Guardrails inspection and WAF charges apply separately.",
+      "what_changed": "API Gateway API Portal can identify LLM, MCP, and A2A endpoints behind API Gateway, Application Load Balancers, and CloudFront across an AWS Organization. The AWS WAF AI Security managed rule group checks protocol compliance and can invoke Bedrock Guardrails for request and response inspection.",
+      "why_it_matters": "This gives platform teams an organization-level inventory and enforcement point for agent interfaces, including undocumented public MCP endpoints.",
+      "platform_impact": "AI endpoint ownership, exposure, protocol validation, content inspection, regional deployment, and per-request inspection cost become explicit API-security concerns.",
+      "recommended_action": "Enable discovery in one non-production account, reconcile it with infrastructure-as-code and service ownership, then test one MCP endpoint with AI Security in count mode.",
+      "watchouts": "AI Security has a narrower Region list than API Portal. Content inspection invokes Bedrock Guardrails and adds separate charges.",
+      "confidence": "high",
+      "score": 21,
+      "citation_ids": [
+        "src-12"
+      ],
+      "prior_issue": null,
+      "new_delta": "New GA service capabilities for discovering and protecting AI-specific endpoints."
+    },
+    {
+      "id": "bedrock-trusted-access",
+      "title": "Bedrock ships a Trusted Access API and previews Claude data-control programs",
+      "status": "ga",
+      "event_date": "2026-11-23",
+      "availability": "The Trusted Access API is generally available. Enterprise Frontier Safeguards and Enterprise Data Controls are public previews for eligible customers and selected Claude models.",
+      "what_changed": "The Trusted Access API provides a common Bedrock workflow to discover, request, and enroll in model-provider programs under IAM and service control policies. Enterprise Frontier Safeguards stores retained safety data in a customer S3 bucket with a customer-managed KMS key, while Enterprise Data Controls uses Amazon-managed storage.",
+      "why_it_matters": "Model access now includes explicit enrollment authority, retained-data location, encryption, retention, and safety-case review decisions.",
+      "platform_impact": "Architecture review must cover who may enroll, which Regions are configured, where retained data resides, which keys protect it, and how flagged cases are reviewed.",
+      "recommended_action": "Map enrollment and review roles, then test the Enterprise Frontier Safeguards S3 and KMS path in one Region without production prompts.",
+      "watchouts": "The data-control offerings are previews with different storage and case-delivery behavior. Joining the preview changes the interim zero-data-retention path for enrolled accounts.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-13"
+      ],
+      "prior_issue": null,
+      "new_delta": "New GA enrollment API plus the first two provider programs in public preview."
+    },
+    {
+      "id": "iam-trusted-identity-propagation",
+      "title": "IAM extends Trusted Identity Propagation to federation, Roles Anywhere, and external services",
+      "status": "ga",
+      "event_date": "2026-11-25",
+      "availability": "Available in all commercial AWS Regions, AWS GovCloud (US), and the AWS European Sovereign Cloud (Germany) Region.",
+      "what_changed": "Trusted Identity Propagation now supports IAM federation and IAM Roles Anywhere. IAM outbound identity federation can issue an AWS-signed JWT carrying the originating identity, and federation sessions can include optional runtime claims such as a risk score or CI/CD workflow name.",
+      "why_it_matters": "Agent and automation chains can preserve the initiating human or workload for downstream policy and audit rather than reducing every action to a generic role identity.",
+      "platform_impact": "IAM policy conditions, CloudTrail attribution, certificate-based workloads, external-service authorization, and incident reconstruction can use a consistent identity chain.",
+      "recommended_action": "Propagate one workforce identity and one certificate-based workload through two role hops and an external test service, then verify policy conditions, JWT claims, and CloudTrail.",
+      "watchouts": "Identity propagation does not by itself prove that every downstream service enforces the propagated claims correctly; test each supported path.",
+      "confidence": "high",
+      "score": 21,
+      "citation_ids": [
+        "src-15"
+      ],
+      "prior_issue": null,
+      "new_delta": "Trusted identity now covers additional federation paths and outbound identity tokens."
+    },
+    {
+      "id": "sagemaker-hyperpod-operations",
+      "title": "SageMaker HyperPod adds coordinated reliability, patching, observability, and Studio controls",
+      "status": "ga",
+      "event_date": "2026-11-23",
+      "availability": "Capabilities are available in Regions where the relevant HyperPod, EKS, Slurm, and SageMaker Studio combinations are supported.",
+      "what_changed": "AWS released numerical training validation, automated Slurm and EKS inference patching, hung-job detection and requeue, Kubernetes fault correlation, managed Slurm observability and users, NCCL profiling, and SageMaker Studio workflows for HyperPod training and deployment.",
+      "why_it_matters": "The bundle moves silent GPU faults, stalled jobs, patch debt, weak rank-level visibility, and manual cluster administration into managed controls.",
+      "platform_impact": "Training and inference teams can add preflight validation, automated recovery, rolling patch policy, rank-level metrics, and shared workload queues, but EKS and Slurm support differs.",
+      "recommended_action": "Use a disposable cluster to inject a hung job, failing device plugin, incorrect-training condition, throttled rank, and deferred patch; measure detection, recovery, lost accelerator minutes, and alert quality.",
+      "watchouts": "This is a portfolio of separate features, not one control plane switch. Validate framework, orchestrator, Region, disruption budget, and rollback behavior individually.",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-04",
+        "src-05",
+        "src-07",
+        "src-08",
+        "src-09",
+        "src-10",
+        "src-11"
+      ],
+      "prior_issue": null,
+      "new_delta": "Multiple same-day GA launches materially expanded HyperPod operations and reliability."
+    },
+    {
+      "id": "agentcore-govcloud-runtime",
+      "title": "AgentCore runtime instances reach AWS GovCloud (US-West)",
+      "status": "ga",
+      "event_date": "2026-11-23",
+      "availability": "AWS GovCloud (US-West); EC2-based GPU, memory-optimized, and compute-optimized runtime instances with sessions up to 14 days.",
+      "what_changed": "AgentCore can provision, patch, scale, and manage EC2-based agent runtime instances in the customer account in GovCloud. Agent instances, volumes, and session data remain in AWS GovCloud (US-West).",
+      "why_it_matters": "Public-sector teams gain a residency-oriented, customer-account compute option alongside the serverless microVM runtime.",
+      "platform_impact": "Compute selection, session duration, EC2 capacity, residency, patch responsibility boundaries, and management charges become part of AgentCore deployment design.",
+      "recommended_action": "Compare one long-running agent workload on GovCloud runtime instances with the serverless runtime for IAM boundaries, data placement, restart behavior, utilization, and total cost.",
+      "watchouts": "Customers pay AgentCore management charges in addition to EC2 costs, and the launch is limited to AWS GovCloud (US-West).",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-02"
+      ],
+      "prior_issue": null,
+      "new_delta": "AgentCore runtime instances became generally available in AWS GovCloud (US-West)."
+    },
+    {
+      "id": "daybreak-red-govcloud",
+      "title": "OpenAI Daybreak Red becomes available through Bedrock Runtime in GovCloud",
+      "status": "limited",
+      "event_date": "2026-11-24",
+      "availability": "Eligible customers only, through the US Gov Geo cross-Region inference profile after OpenAI enrollment and AWS approval.",
+      "what_changed": "Eligible customers can access Daybreak Red: GPT-5.6 Cyber through the Bedrock Runtime endpoint for authorized vulnerability research, exploit reproduction, and mitigation development.",
+      "why_it_matters": "Bedrock now offers a specialized cybersecurity model path inside GovCloud governance boundaries rather than only a general-purpose model catalog.",
+      "platform_impact": "Security teams must define authorized-use boundaries, identity verification, monitoring, evidence handling, approval flow, and model-access separation before deployment.",
+      "recommended_action": "If the use case is legitimate and approved, prepare an access design and a small evaluation set covering vulnerability reproduction, mitigation quality, refusals, audit records, and data handling before requesting enrollment.",
+      "watchouts": "This is restricted access for authorized cybersecurity work, not general availability. Provider enrollment and AWS account-team approval are both required.",
+      "confidence": "high",
+      "score": 18,
+      "citation_ids": [
+        "src-14"
+      ],
+      "prior_issue": null,
+      "new_delta": "The specialized model gained Bedrock Runtime endpoint access in AWS GovCloud."
+    }
+  ],
+  "devops_impacts": [
+    {
+      "area": "security",
+      "text": "Treat LLM, MCP, and A2A endpoints as an explicit API inventory and investigate every discovered endpoint that lacks an owner, deployment record, or intended exposure.",
+      "citation_ids": [
+        "src-12"
+      ]
+    },
+    {
+      "area": "governance",
+      "text": "Model-provider programs require named enrollment, storage, key-management, retention, safety-case review, and opt-out authorities.",
+      "citation_ids": [
+        "src-13"
+      ]
+    },
+    {
+      "area": "observability",
+      "text": "Preserve initiating identities through role hops and outbound calls, then verify that CloudTrail and downstream services expose the same chain.",
+      "citation_ids": [
+        "src-15"
+      ]
+    },
+    {
+      "area": "reliability",
+      "text": "Move HyperPod failure checks from post-incident diagnosis into preflight validation, automated requeue, managed patching, and rank-level telemetry.",
+      "citation_ids": [
+        "src-04",
+        "src-05",
+        "src-07",
+        "src-10"
+      ]
+    },
+    {
+      "area": "data-residency",
+      "text": "GovCloud runtime instances improve placement control, while specialized model access adds separate eligibility, monitoring, and approval constraints.",
+      "citation_ids": [
+        "src-02",
+        "src-14"
+      ]
+    }
+  ],
+  "bring_to_work": [
+    {
+      "title": "AI endpoint inventory pilot",
+      "what": "Test organization-level discovery and inspection of agent-facing APIs.",
+      "fit": "Direct fit for AWS-hosted agent gateways and MCP or A2A services behind supported AWS ingress services.",
+      "effort": "medium",
+      "next_step": "Enable discovery in one non-production account, reconcile it with infrastructure-as-code, and test one MCP endpoint with AI Security in count mode.",
+      "citation_ids": [
+        "src-12"
+      ]
+    },
+    {
+      "title": "Trusted-access governance review",
+      "what": "Define who controls provider-program enrollment, retained data, encryption, and safety-case handling.",
+      "fit": "Direct fit for Bedrock teams evaluating selected Claude models and provider trust programs.",
+      "effort": "medium",
+      "next_step": "Map permissions and review roles, then test the EFS S3 and KMS path in one Region without production prompts.",
+      "citation_ids": [
+        "src-13"
+      ]
+    },
+    {
+      "title": "Identity-chain proof",
+      "what": "Prove that a human and a certificate-based workload remain attributable across AWS and external hops.",
+      "fit": "Direct fit for AWS agent services, CI/CD automation, and external tools that need the initiating identity.",
+      "effort": "medium",
+      "next_step": "Run two identities through two role hops and an external test service; capture policy decisions, JWT claims, and CloudTrail evidence.",
+      "citation_ids": [
+        "src-15"
+      ]
+    },
+    {
+      "title": "HyperPod failure-injection evaluation",
+      "what": "Measure the new managed controls against representative cluster and training failures.",
+      "fit": "Useful for teams training or serving custom models on SageMaker HyperPod; indirect for Bedrock-only teams.",
+      "effort": "high",
+      "next_step": "Use a disposable cluster to inject five bounded failures and record detection time, recovery, accelerator loss, rollback behavior, and alert quality.",
+      "citation_ids": [
+        "src-04",
+        "src-05",
+        "src-07",
+        "src-08",
+        "src-10"
+      ]
+    }
+  ],
+  "watchouts": [
+    {
+      "text": "WAF content inspection invokes Bedrock Guardrails and adds charges; AI Security has a narrower Region list than API Portal.",
+      "citation_ids": [
+        "src-12"
+      ]
+    },
+    {
+      "text": "Enterprise Frontier Safeguards and Enterprise Data Controls are previews with different storage and case-delivery behavior; configurations are regional.",
+      "citation_ids": [
+        "src-13"
+      ]
+    },
+    {
+      "text": "HyperPod feature support differs across EKS and Slurm, and must be validated for each framework, Region, disruption policy, and rollback path.",
+      "citation_ids": [
+        "src-04",
+        "src-05",
+        "src-07",
+        "src-08"
+      ]
+    },
+    {
+      "text": "Daybreak Red is restricted to eligible, authorized cybersecurity work and requires both provider enrollment and AWS approval.",
+      "citation_ids": [
+        "src-14"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "src-02",
+      "title": "AgentCore runtime instances are now generally available in the AWS GovCloud (US-West) Region",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-instances-govcloud",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-04",
+      "title": "Amazon SageMaker HyperPod deep health check now validates training correctness",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-training-validation",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-05",
+      "title": "Amazon SageMaker HyperPod extends AMI auto-patching to Slurm and inference on EKS",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-patching-slurm-eks-inference",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-07",
+      "title": "Amazon SageMaker HyperPod now detects and recovers hung training jobs on Slurm clusters",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-slurm-hung-jobs",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-08",
+      "title": "Amazon SageMaker HyperPod now detects Kubernetes issues affecting training",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-k8s-monitoring-agent",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-09",
+      "title": "Amazon SageMaker HyperPod now supports managed observability and user management extensions for Slurm clusters",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-hyperpod-extensions",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-10",
+      "title": "Amazon SageMaker HyperPod now supports NCCL profiling for training jobs",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-nccl-profiler",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-11",
+      "title": "Amazon SageMaker Studio now supports training job submission and model deployment for SageMaker HyperPod clusters",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-studio-hyperpod",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-12",
+      "title": "AWS WAF announces automated discovery and protection for LLM, MCP, and A2A endpoints using Amazon Bedrock Guardrails",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-13",
+      "title": "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
+      "publisher": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls",
+      "published_at": "2026-11-23",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-14",
+      "title": "Amazon Bedrock adds bedrock-runtime endpoint support for OpenAI Daybreak Red in AWS GovCloud (US)",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/gpt-daybreak-red-runtime-govcloud",
+      "published_at": "2026-11-24",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-15",
+      "title": "AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center",
+      "publisher": "AWS",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam",
+      "published_at": "2026-11-25",
+      "source_type": "primary"
+    }
+  ],
+  "telegram_text": "# Weekly AI & Agentic Systems Digest — November 22–28, 2026\n\nThis week AWS pushed agent infrastructure toward governed production operations: WAF can discover and inspect AI endpoints, Bedrock added a common enrollment API for provider trust programs, IAM extended end-user and workload identity through service chains, and HyperPod received a coordinated reliability and observability upgrade.[12][13][15]\n\n## What changed\n\n**1. AWS WAF added AI endpoint discovery and protection.** *Shipped — GA, November 23.* API Gateway’s new API Portal can identify large language model (LLM), Model Context Protocol (MCP), and Agent2Agent (A2A) endpoints behind API Gateway, Application Load Balancers, and CloudFront across an AWS Organization. The AWS WAF AI Security managed rule group checks MCP/A2A protocol compliance and can call Bedrock Guardrails for prompt injection, jailbreak, harmful-content, and sensitive-response inspection.[12]\n\nThis creates an organization-level inventory and enforcement point for agent interfaces, including undocumented public MCP servers. AI Security is initially available in seven listed Regions; Guardrails inspection and WAF carry separate charges.[12]\n\n**2. Bedrock introduced a Trusted Access API and previewed Claude data-control programs.** *API shipped — GA; Enterprise Frontier Safeguards and Enterprise Data Controls shipped — public preview, November 23.* The API lets administrators discover, request, and enroll in model-provider access programs, with IAM and service control policies governing enrollment. The first offerings cover selected Claude models.[13]\n\nEnterprise Frontier Safeguards stores retained safety data in the customer’s S3 bucket under a customer-managed KMS key; Enterprise Data Controls uses Amazon-managed storage. Both keep human review of flagged cases with the customer, but preview behavior and storage differ.[13]\n\n**3. IAM expanded Trusted Identity Propagation.** *Shipped — GA, November 25.* Trusted Identity Propagation now supports IAM federation and IAM Roles Anywhere, while IAM outbound identity federation can issue an AWS-signed JSON Web Token carrying the originating identity to external services. Federation sessions can also carry optional runtime claims such as risk score or CI/CD workflow name.[15]\n\nFor agent and automation chains, this makes the initiating human or workload available for policy conditions and CloudTrail attribution instead of collapsing every downstream action into a generic role identity.[15]\n\n**4. SageMaker HyperPod received a reliability and operations bundle.** *Shipped — GA, November 23.* New controls validate numerical training correctness before scheduling work, patch Slurm nodes and EKS inference fleets, and detect and requeue hung Slurm jobs.[4][5][7] Other launches correlate Kubernetes faults with affected training jobs, manage Slurm observability and users, and profile NCCL communication.[8][9][10] SageMaker Studio also gained forms, live YAML previews, embedded logs, and queue controls for HyperPod training and deployments.[11]\n\nTogether these changes target silent GPU faults, stalled jobs, patch debt, weak rank-level visibility, and manual cluster administration. Capabilities vary between EKS and Slurm, so this is a portfolio of controls rather than one switch.[4][8][9]\n\n**5. AgentCore runtime instances reached AWS GovCloud (US-West).** *Shipped — GA, November 23.* AgentCore can now provision and manage EC2-based agent runtime instances in the customer account in GovCloud, including GPU, memory-optimized, and compute-optimized choices and sessions lasting up to 14 days. Agent instances, volumes, and session data remain in AWS GovCloud (US-West).[2]\n\nThis adds a residency-oriented alternative to the serverless microVM runtime, but customers pay both AgentCore management charges and EC2 costs.[2]\n\n**6. OpenAI Daybreak Red became available through Bedrock Runtime in GovCloud.** *Shipped — Limited, November 24.* Eligible customers can access Daybreak Red: GPT-5.6 Cyber through a US Gov cross-Region inference profile for authorized vulnerability research, exploit reproduction, and mitigation development. Access requires OpenAI enrollment followed by AWS account-team approval.[14]\n\nThis is a specialized security capability, not a general model-catalog addition; identity verification, monitoring, authorization boundaries, and evidence handling should be designed before access is requested.[14]\n\n## DevOps / platform impact\n\n- **Security:** Treat AI endpoints as an explicit API inventory. Compare WAF discovery with CMDB, API Gateway, load-balancer, and CloudFront records; investigate every shadow MCP or A2A endpoint.[12]\n- **Identity and audit:** Preserve the initiating user or workload through role hops and outbound calls, then test whether CloudTrail and downstream authorization show the same identity chain.[15]\n- **Data governance:** Model-provider safety programs now have enrollment, storage, key, retention, and case-review choices that belong in architecture review—not only model onboarding.[13]\n- **Reliability:** HyperPod teams can move several failure checks from post-incident diagnosis into preflight validation, automated requeue, managed patching, and rank-level telemetry.[4][5][7][10]\n- **Cost and residency:** GovCloud runtime instances improve placement control but introduce EC2 capacity and management-cost decisions; Daybreak access also adds a separate approval path.[2][14]\n\n## Bring to work\n\n**AI endpoint inventory pilot — medium effort.** Direct fit for AWS-hosted agent gateways. Enable discovery in one non-production account, reconcile the result with infrastructure-as-code and service ownership, then place one test MCP endpoint behind the AI Security rule group in count mode before blocking.[12]\n\n**Trusted-access governance review — medium effort.** Direct Bedrock fit. Map who may check eligibility, enroll, change storage configuration, review safety cases, and opt out; test the EFS S3/KMS path in one Region without production prompts.[13]\n\n**Identity-chain proof — medium effort.** Direct AWS fit. Propagate one workforce identity and one certificate-based workload identity through two roles and an external test service; confirm policy conditions, JWT claims, and CloudTrail reconstruction.[15]\n\n**HyperPod failure-injection evaluation — high effort.** Relevant if the team trains or serves custom models on HyperPod. In a disposable cluster, inject a hung job, failing device plugin, and incorrect-training condition; measure detection time, recovery, and lost accelerator minutes.[4][7][8] Separately test a deferred patch and a throttled rank, recording rollback behavior and alert quality.[5][10]\n\n## Watchouts\n\n- WAF content inspection invokes Bedrock Guardrails and adds charges; AI Security has a narrower Region list than API Portal.[12]\n- EFS and EDC are previews with different storage and case-delivery behavior. EFS configurations are regional, and joining the preview changes the interim zero-data-retention path for enrolled accounts.[13]\n- HyperPod features differ across EKS and Slurm; validate orchestration and framework support individually.[4][7][8] Region and rollback behavior also need feature-by-feature checks.[5][9]\n- Daybreak Red is restricted to eligible, authorized cybersecurity work and requires two-stage provider/AWS approval.[14]\n\n## Sources\n\n[2] https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-runtime-instances-govcloud\n[4] https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-training-validation\n[5] https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-patching-slurm-eks-inference\n[7] https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-slurm-hung-jobs\n[8] https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-k8s-monitoring-agent\n[9] https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-hyperpod-extensions\n[10] https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-sagemaker-hyperpod-nccl-profiler\n[11] https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-studio-hyperpod\n[12] https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection\n[13] https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls\n[14] https://aws.amazon.com/about-aws/whats-new/2026/11/gpt-daybreak-red-runtime-govcloud\n[15] https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam\n\nWeb publication: published and verified."
+}

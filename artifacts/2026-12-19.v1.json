@@ -1,0 +1,312 @@
+{
+  "schema_version": "newsletter.v1",
+  "issue_id": "2026-12-19",
+  "revision": 1,
+  "generated_at": "2026-12-19T12:00:00+02:00",
+  "timezone": "Asia/Jerusalem",
+  "coverage": {
+    "start": "2026-12-13",
+    "end": "2026-12-19"
+  },
+  "title": "Weekly AI & Agentic Systems Digest — December 13–19, 2026",
+  "summary": "AWS concentrated this week’s material changes in agent policy enforcement, granular Bedrock cost allocation, model residency, and inference sizing. OpenAI also shipped a lower-cost live voice model. The operational pattern is tighter control over what agents may do, where model traffic runs, how spend is attributed, and how deployment requirements become testable targets.",
+  "developments": [
+    {
+      "id": "agentcore-policy-effects",
+      "title": "AgentCore Policy adds redaction, suppression, and interruption effects",
+      "status": "ga",
+      "event_date": "2026-12-15",
+      "availability": "Available through AgentCore Policy authoring with Cedar-based policy generation; the reviewed source does not enumerate regional restrictions.",
+      "what_changed": "AWS expanded AgentCore Policy beyond allow and deny decisions. Policies can now redact request or response fields, suppress selected tool output, or interrupt execution to require human approval before a tool call proceeds.",
+      "why_it_matters": "The policy layer can shape tool inputs and outputs rather than only block the whole request, making least-privilege controls more usable for agents handling sensitive fields or high-impact actions.",
+      "platform_impact": "Policy evaluation becomes part of the execution path. Teams need trace evidence for the original request, transformed payload, decision, approval state, and final tool result, plus deterministic behavior when policy evaluation or approval delivery fails.",
+      "recommended_action": "Create a sandbox policy set covering one sensitive-field redaction, one output suppression, and one approval interruption; replay expected and adversarial tool calls and verify the resulting AgentCore traces.",
+      "watchouts": "Redaction can remove context a downstream tool requires, suppression can hide operational evidence, and interruption introduces approval timeout and replay cases. Generated policies still require human review.",
+      "confidence": "high",
+      "score": 21,
+      "citation_ids": [
+        "src-01"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-12-05.html",
+      "new_delta": "Since the December 5 issue covered allow/deny policy authoring and third-party guardrails, AWS added three new enforcement effects that transform payloads or pause execution."
+    },
+    {
+      "id": "bedrock-cost-category-attributes",
+      "title": "AWS Cost Categories can allocate Bedrock spend by product attributes",
+      "status": "ga",
+      "event_date": "2026-12-15",
+      "availability": "Available in all AWS Regions except the China Regions and AWS GovCloud (US) Regions.",
+      "what_changed": "AWS Cost Categories now supports Bedrock attributes including model provider, model name, inference type, operation, region, and model units. These dimensions can be used to group and report Bedrock cost in Cost Explorer, Budgets, and the Cost and Usage Report.",
+      "why_it_matters": "FinOps teams can separate model and feature spend without relying only on account, tag, or service-level totals.",
+      "platform_impact": "Allocation rules can become a governance interface between platform teams and product owners, but rule ordering, uncategorized spend, shared inference profiles, and naming changes need monitoring.",
+      "recommended_action": "Build a non-production Cost Category for provider, model, inference type, and application owner; reconcile it against the Cost and Usage Report before using it for chargeback.",
+      "watchouts": "The feature improves allocation, not unit economics. Teams still need request or workflow telemetry to explain why a particular agent consumed tokens or invoked an expensive model.",
+      "confidence": "high",
+      "score": 20,
+      "citation_ids": [
+        "src-02"
+      ],
+      "prior_issue": null,
+      "new_delta": null
+    },
+    {
+      "id": "bedrock-claude-regional-expansion",
+      "title": "Bedrock expands in-region and geographic Claude inference in Europe and Asia",
+      "status": "ga",
+      "event_date": "2026-12-18",
+      "availability": "Claude Sonnet 5.5 and Haiku 5.5 gained in-region inference in Europe (London); Haiku 5.5 gained India geographic cross-Region inference; Opus 5.5 gained in-region inference in Asia Pacific (Seoul).",
+      "what_changed": "AWS added three distinct Claude routing options during the week: London in-region support for Sonnet 5.5 and Haiku 5.5, India geographic cross-Region inference for Haiku 5.5, and Seoul in-region support for Opus 5.5.",
+      "why_it_matters": "Teams with regional processing, latency, or capacity constraints have more model-routing choices without sending inference traffic through the US or global profiles.",
+      "platform_impact": "Residency controls must cover the whole agent path: retrieval, memory, logs, evaluation data, tools, backups, and external APIs can still cross the intended boundary even when model inference does not.",
+      "recommended_action": "Map one regulated workflow’s complete data path, then replay latency, quota, failover, and audit tests against the relevant regional profile before changing production routing.",
+      "watchouts": "Each announcement applies to named models and routing profiles, not to all Bedrock models or every service used by an agent. Confirm model IDs, quotas, pricing, and fallback behavior per Region.",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-03",
+        "src-04",
+        "src-05"
+      ],
+      "prior_issue": "https://michaelcodeshenanigans.github.io/newsletter/issues/2026-12-12.html",
+      "new_delta": "After the prior issue’s Japan-only Sonnet 5.5 profile, AWS added model-specific routing choices for London, India, and Seoul."
+    },
+    {
+      "id": "glm-5-4-bedrock",
+      "title": "GLM 5.4 becomes available through Amazon Bedrock",
+      "status": "ga",
+      "event_date": "2026-12-18",
+      "availability": "Available in US East (Ohio), US East (N. Virginia), and US West (Oregon) through cross-Region inference.",
+      "what_changed": "AWS added Zhipu AI’s GLM 5.4 to Bedrock as a managed model. The launch post positions it for coding, reasoning, and long-running agentic tasks and documents use through Bedrock APIs and cross-Region inference.",
+      "why_it_matters": "Bedrock teams gain another managed-model option for tool-using and coding workflows without operating model-serving infrastructure.",
+      "platform_impact": "A new model changes behavior, latency, token use, refusal patterns, and tool-call reliability. Routing and fallback policies should be model-specific rather than assuming prompt compatibility across providers.",
+      "recommended_action": "Run GLM 5.4 against the same long-horizon coding and tool-use evaluation set used for current Bedrock models; compare completed-task rate, invalid tool calls, latency, token use, and cost.",
+      "watchouts": "Capability claims and benchmark results in the launch post are vendor-provided. Reproduce them on representative internal tasks and confirm model access, pricing, and quotas before planning adoption.",
+      "confidence": "high",
+      "score": 19,
+      "citation_ids": [
+        "src-06"
+      ],
+      "prior_issue": null,
+      "new_delta": null
+    },
+    {
+      "id": "sagemaker-inference-targets",
+      "title": "SageMaker Inference Recommendations adds numeric deployment targets",
+      "status": "ga",
+      "event_date": "2026-12-18",
+      "availability": "Available in all AWS Regions where SageMaker Inference Recommendations is supported.",
+      "what_changed": "SageMaker Inference Recommendations can now accept numeric requirements for latency, throughput, cost, error rate, and CPU or memory utilization. It returns deployment configurations that meet the submitted targets rather than only showing an undifferentiated benchmark set.",
+      "why_it_matters": "Teams can turn service-level objectives and budget constraints into repeatable deployment-selection criteria.",
+      "platform_impact": "The recommendation becomes an input to release engineering, not a production guarantee. Workload shape, concurrency, prompt length, autoscaling, and downstream dependencies still require end-to-end validation.",
+      "recommended_action": "Express one production candidate as explicit p95 latency, throughput, cost, error-rate, and utilization bounds; run the recommendation job and verify the suggested configuration with a representative load test.",
+      "watchouts": "The optimization result depends on the supplied model, payload, and targets. Re-test after model, quantization, instance, traffic, or framework changes.",
+      "confidence": "high",
+      "score": 18,
+      "citation_ids": [
+        "src-07"
+      ],
+      "prior_issue": null,
+      "new_delta": null
+    },
+    {
+      "id": "gpt-live-1-2",
+      "title": "OpenAI ships GPT-Live-1.2 for real-time voice agents",
+      "status": "ga",
+      "event_date": "2026-12-17",
+      "availability": "Available in the API through WebRTC, WebSockets, and SIP.",
+      "what_changed": "OpenAI released GPT-Live-1.2 for low-latency voice interactions. OpenAI reports improved instruction following, tool selection, multilingual handling, and conversational continuity, with audio pricing of $4 per million input tokens and $16 per million output tokens.",
+      "why_it_matters": "Voice-agent teams have a lower-cost competitor baseline for real-time tool use, interruption handling, and multilingual conversations.",
+      "platform_impact": "Evaluation must include turn-taking, barge-in, transcription drift, tool-call timing, consent, recording retention, and recovery from network or telephony failures—not only text accuracy.",
+      "recommended_action": "Use a fixed 20-call script to compare GPT-Live-1.2 with the current voice path on task completion, interruption recovery, tool accuracy, p95 end-to-end latency, and cost per completed call.",
+      "watchouts": "The quality improvements are OpenAI-reported and are not an AWS integration claim. Confirm regional data handling, retention controls, telephony costs, and enterprise terms for the intended deployment.",
+      "confidence": "high",
+      "score": 16,
+      "citation_ids": [
+        "src-08"
+      ],
+      "prior_issue": null,
+      "new_delta": null
+    }
+  ],
+  "devops_impacts": [
+    {
+      "area": "governance",
+      "text": "Agent policies can now transform or pause tool calls, so change control should version policy source, generated Cedar, approval rules, tests, and rollback together.",
+      "citation_ids": [
+        "src-01"
+      ]
+    },
+    {
+      "area": "cost",
+      "text": "Bedrock cost allocation can move from service totals to model and inference attributes, but workflow-level cost still requires application telemetry and ownership metadata.",
+      "citation_ids": [
+        "src-02"
+      ]
+    },
+    {
+      "area": "data-residency",
+      "text": "Model routing is only one residency boundary; architecture reviews must trace retrieval, memory, observability, evaluation, and tool traffic separately.",
+      "citation_ids": [
+        "src-03",
+        "src-04",
+        "src-05"
+      ]
+    },
+    {
+      "area": "reliability",
+      "text": "Model and deployment changes should pass completed-task, latency, throughput, cost, error, and resource tests before routing or capacity policies change.",
+      "citation_ids": [
+        "src-06",
+        "src-07",
+        "src-08"
+      ]
+    }
+  ],
+  "bring_to_work": [
+    {
+      "title": "Policy-effect failure drill",
+      "what": "Test redaction, suppression, and approval interruption on one high-impact tool flow, including missing approver, expired approval, duplicate request, and policy-service failure cases.",
+      "fit": "Direct fit for Bedrock AgentCore Policy and useful as a release gate for governed tool use.",
+      "effort": "medium",
+      "next_step": "Select one tool with sensitive inputs and one irreversible action; define ten expected policy decisions and capture trace evidence for each.",
+      "citation_ids": [
+        "src-01"
+      ]
+    },
+    {
+      "title": "Bedrock allocation proof",
+      "what": "Create a trial Cost Category using provider, model, inference type, operation, and application ownership.",
+      "fit": "Direct fit for multi-model Bedrock estates that need showback or chargeback without splitting every workload into a separate account.",
+      "effort": "low",
+      "next_step": "Reconcile one week of categorized totals against the Cost and Usage Report and investigate uncategorized or shared-profile spend.",
+      "citation_ids": [
+        "src-02"
+      ]
+    },
+    {
+      "title": "Regional-routing audit",
+      "what": "Validate a regulated agent workflow against the new London, India, or Seoul model-routing option.",
+      "fit": "Direct fit where Bedrock model processing location, latency, or capacity is an architecture requirement.",
+      "effort": "medium",
+      "next_step": "Document every data store and external call, then test model ID, quota, latency, failure routing, logs, and backup locations.",
+      "citation_ids": [
+        "src-03",
+        "src-04",
+        "src-05"
+      ]
+    },
+    {
+      "title": "Model and deployment bake-off",
+      "what": "Evaluate GLM 5.4 and a SageMaker target-driven deployment against existing quality, latency, cost, and reliability baselines.",
+      "fit": "Useful for Bedrock model selection and for self-hosted or customized models that require explicit deployment constraints.",
+      "effort": "medium",
+      "next_step": "Freeze a representative workload, define pass/fail targets, run both evaluations, and record completed-task rate plus infrastructure cost.",
+      "citation_ids": [
+        "src-06",
+        "src-07"
+      ]
+    }
+  ],
+  "watchouts": [
+    {
+      "text": "Policy transformations can create hidden functional failures; preserve both the pre-policy request and the authorized transformed request in auditable traces with appropriate access controls.",
+      "citation_ids": [
+        "src-01"
+      ]
+    },
+    {
+      "text": "Cost Categories allocates billed usage but does not explain agent intent, business outcome, or waste; combine billing dimensions with trace and application metadata.",
+      "citation_ids": [
+        "src-02"
+      ]
+    },
+    {
+      "text": "Regional inference announcements are model- and profile-specific. Do not treat them as proof that the full agent workflow remains inside the same geography.",
+      "citation_ids": [
+        "src-03",
+        "src-04",
+        "src-05"
+      ]
+    },
+    {
+      "text": "GLM and GPT-Live performance claims come from their vendors; reproduce quality, latency, tool-use, and cost results on internal workloads.",
+      "citation_ids": [
+        "src-06",
+        "src-08"
+      ]
+    },
+    {
+      "text": "SageMaker’s numeric targets guide configuration selection, but production traffic and downstream dependencies can invalidate benchmark assumptions.",
+      "citation_ids": [
+        "src-07"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "id": "src-01",
+      "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+      "publisher": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+      "published_at": "2026-12-15",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-02",
+      "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
+      "publisher": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
+      "published_at": "2026-12-15",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-03",
+      "title": "Amazon Bedrock adds Claude Sonnet 5.5 and Claude Haiku 5.5 in-region support in the UK (London)",
+      "publisher": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/",
+      "published_at": "2026-12-14",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-04",
+      "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
+      "publisher": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+      "published_at": "2026-12-15",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-05",
+      "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
+      "publisher": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
+      "published_at": "2026-12-18",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-06",
+      "title": "Introducing GLM 5.4 on Amazon Bedrock",
+      "publisher": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "published_at": "2026-12-18",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-07",
+      "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
+      "publisher": "AWS What's New",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
+      "published_at": "2026-12-18",
+      "source_type": "primary"
+    },
+    {
+      "id": "src-08",
+      "title": "Introducing GPT-Live-1.2",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "published_at": "2026-12-17",
+      "source_type": "primary"
+    }
+  ],
+  "telegram_text": "# Weekly AI & Agentic Systems Digest — December 13–19, 2026\n\nAWS concentrated this week’s material changes in agent policy enforcement, Bedrock cost allocation, model residency, and inference sizing. OpenAI also shipped a lower-cost live voice model. The operational pattern is tighter control over what agents may do, where traffic runs, how spend is attributed, and how deployment requirements become testable targets.\n\n## What changed\n\n**1. [AgentCore Policy adds redaction, suppression, and interruption effects](https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/).** *Shipped — GA.* AWS expanded policy outcomes beyond allow and deny. Policies can redact request or response fields, suppress selected tool output, or interrupt execution for human approval. This extends the controls covered earlier this month from gatekeeping to payload transformation and approval orchestration.[1]\n\nFor production agents, policy decisions now sit inside the execution path.[1] Preserve the original request, transformed payload, decision, approval state, and final result; test missing approvers, expiry, replay, and policy-service failure.\n\n**2. [AWS Cost Categories can allocate Bedrock spend by product attributes](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/).** *Shipped — GA.* Cost rules can use model provider, model name, inference type, operation, Region, and model units, then appear in Cost Explorer, Budgets, and the Cost and Usage Report. Availability excludes the China and AWS GovCloud (US) Regions.[2]\n\nThis improves showback and chargeback without forcing every workload into a separate account. It does not explain why an agent incurred cost; combine billing dimensions with trace and application ownership metadata.[2]\n\n**3. Bedrock expands regional Claude inference in Europe and Asia.** *Shipped — GA.* AWS added [London in-region support for Claude Sonnet 5.5 and Haiku 5.5](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/), [India geographic cross-Region inference for Haiku 5.5](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/), and [Seoul in-region support for Opus 5.5](https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/).[3][4][5]\n\nThese profiles add routing choices for residency, latency, and capacity requirements. They constrain model inference—not retrieval, memory, logs, evaluation data, tools, backups, or external APIs—so review the complete data path before making a residency claim.[3][4][5]\n\n**4. [GLM 5.4 becomes available through Amazon Bedrock](https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/).** *Shipped — GA.* AWS added Zhipu AI’s model for coding, reasoning, and long-running agentic tasks in US East (Ohio), US East (N. Virginia), and US West (Oregon) through cross-Region inference.[6]\n\nTreat it as a new behavior and cost profile. Replay long-horizon coding and tool-use evaluations; compare completed-task rate, invalid tool calls, latency, token use, and cost. The launch benchmarks are vendor-provided.[6]\n\n**5. [SageMaker Inference Recommendations adds numeric deployment targets](https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/).** *Shipped — GA.* Teams can specify latency, throughput, cost, error-rate, and CPU or memory targets and receive configurations that meet those constraints.[7]\n\nThis turns service-level objectives and budget limits into repeatable selection criteria, but not a production guarantee. Validate the recommended configuration with representative payloads, concurrency, autoscaling, and downstream dependencies.[7]\n\n**6. [OpenAI ships GPT-Live-1.2 for real-time voice agents](https://openai.com/index/introducing-gpt-live-1-2/).** *Shipped — GA.* The model is available through WebRTC, WebSockets, and SIP. OpenAI reports improved instruction following, tool selection, multilingual handling, and conversational continuity, with audio pricing of $4 per million input tokens and $16 per million output tokens.[8]\n\nUse it as a competitor baseline for voice-agent evaluation. Measure interruption recovery, tool accuracy, end-to-end latency, task completion, and cost per completed call; verify data handling, recording retention, and telephony costs separately.[8]\n\n## DevOps / platform impact\n\n- Version policy source, generated Cedar, approval rules, tests, and rollback as one governed release unit.[1]\n- Pair Bedrock billing dimensions with traces and application metadata; cost allocation alone does not identify waste or business value.[2]\n- Treat model routing as one boundary in a broader residency architecture.[3][4][5]\n- Gate model and deployment changes on completed-task, latency, throughput, cost, error, and resource tests.[6][7][8]\n\n## Bring to work\n\n1. **Policy-effect failure drill — medium effort.** Test redaction, suppression, and approval interruption on one sensitive or irreversible tool flow; capture expected trace evidence for ten normal and adversarial cases.[1]\n2. **Bedrock allocation proof — low effort.** Build a trial Cost Category and reconcile one week against the Cost and Usage Report, including uncategorized and shared-profile spend.[2]\n3. **Regional-routing audit — medium effort.** Map one regulated workflow end to end, then test model IDs, quotas, latency, failover, logs, and backup locations.[3][4][5]\n4. **Model/deployment bake-off — medium effort.** Compare GLM 5.4 and a target-driven SageMaker configuration against frozen quality, reliability, latency, and cost baselines.[6][7]\n\n## Watchouts\n\n- Policy transformations can create hidden functional failures or remove audit context.[1]\n- Regional announcements are model- and profile-specific; confirm pricing, quotas, and fallback behavior.[3][4][5]\n- GLM and GPT-Live quality claims are vendor-reported; reproduce them internally.[6][8]\n- SageMaker recommendations depend on workload assumptions and must be load-tested.[7]\n\n## Sources\n\n[1] https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring\n[2] https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock\n[3] https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london\n[4] https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris\n[5] https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul\n[6] https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock\n[7] https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets\n[8] https://openai.com/index/introducing-gpt-live-1-2\n\nWeb publication: published and verified."
+}

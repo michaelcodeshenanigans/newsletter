@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "issues": [
+    {
+      "issue_id": "2026-12-19",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — December 13–19, 2026",
+      "coverage": {
+        "start": "2026-12-13",
+        "end": "2026-12-19"
+      },
+      "published_at": "2026-12-19T12:00:00+02:00",
+      "path": "issues/2026-12-19.md",
+      "content_hash": "94b042cf0cf048dc4e28b4d3257790990ca80411063675552cb8fdfcab863a22"
+    },
+    {
+      "issue_id": "2026-12-12",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — December 6–12, 2026",
+      "coverage": {
+        "start": "2026-12-06",
+        "end": "2026-12-12"
+      },
+      "published_at": "2026-12-12T12:00:00+02:00",
+      "path": "issues/2026-12-12.md",
+      "content_hash": "c174cb19bd7047449470de8eec999ff5bad08eabe9c3972b988152c044296565"
+    },
+    {
+      "issue_id": "2026-12-05",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 29–December 5, 2026",
+      "coverage": {
+        "start": "2026-11-29",
+        "end": "2026-12-05"
+      },
+      "published_at": "2026-12-05T12:01:21+02:00",
+      "path": "issues/2026-12-05.md",
+      "content_hash": "8784c240bbdff4d225b62ed3ca5e6b1903a77f351fe99748ca18bd40303ea3bf"
+    },
+    {
+      "issue_id": "2026-11-28",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 22–28, 2026",
+      "coverage": {
+        "start": "2026-11-22",
+        "end": "2026-11-28"
+      },
+      "published_at": "2026-11-28T12:05:13+02:00",
+      "path": "issues/2026-11-28.md",
+      "content_hash": "f4176671ac824eecd3de9b8faa071ecb1526157021e69c1f0c7eac0f72f21171"
+    },
+    {
+      "issue_id": "2026-11-21",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 15–21, 2026",
+      "coverage": {
+        "start": "2026-11-15",
+        "end": "2026-11-21"
+      },
+      "published_at": "2026-11-21T11:08:56+01:00",
+      "path": "issues/2026-11-21.md",
+      "content_hash": "fd2d8dfd4296e6e9ef1941488631a254ee51628ee6ca8289a530491144160a6c"
+    },
+    {
+      "issue_id": "2026-11-14",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 8–14, 2026",
+      "coverage": {
+        "start": "2026-11-08",
+        "end": "2026-11-14"
+      },
+      "published_at": "2026-11-14T12:11:55+02:00",
+      "path": "issues/2026-11-14.md",
+      "content_hash": "3f1cf9624bd59f40c05157720942b15ab06ae356903569b5b8c3badcbdad018d"
+    },
+    {
+      "issue_id": "2026-11-07",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — November 1–7, 2026",
+      "coverage": {
+        "start": "2026-11-01",
+        "end": "2026-11-07"
+      },
+      "published_at": "2026-11-07T12:13:00+02:00",
+      "path": "issues/2026-11-07.md",
+      "content_hash": "51e4abfed8c94ad52071a22ef726e0a5316c8dba29d908a0804229c5471b898b"
+    },
+    {
+      "issue_id": "2026-10-31",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — October 25–31, 2026",
+      "coverage": {
+        "start": "2026-10-25",
+        "end": "2026-10-31"
+      },
+      "published_at": "2026-10-31T12:08:35+02:00",
+      "path": "issues/2026-10-31.md",
+      "content_hash": "bee5bdc0a3aaa00d70cbd182a9cca9d49b42432f635c816690106c2bd4d3c58b"
+    },
+    {
+      "issue_id": "2026-10-24",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — October 18–24, 2026",
+      "coverage": {
+        "start": "2026-10-18",
+        "end": "2026-10-24"
+      },
+      "published_at": "2026-10-24T12:04:10+03:00",
+      "path": "issues/2026-10-24.md",
+      "content_hash": "7cb80c20213096a0e13b62189cb9d9f75e3eb9bb320e8f66e281ae598f3da36d"
+    },
+    {
+      "issue_id": "2026-10-17",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — October 11–17, 2026",
+      "coverage": {
+        "start": "2026-10-11",
+        "end": "2026-10-17"
+      },
+      "published_at": "2026-10-17T12:07:07+03:00",
+      "path": "issues/2026-10-17.md",
+      "content_hash": "f0970d5893d50e92137518f7ce4ccdd2548024169cbc62177bf0efa736285b7a"
+    },
+    {
+      "issue_id": "2026-10-10",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — October 4–10, 2026",
+      "coverage": {
+        "start": "2026-10-04",
+        "end": "2026-10-10"
+      },
+      "published_at": "2026-10-10T12:08:10+03:00",
+      "path": "issues/2026-10-10.md",
+      "content_hash": "844113df94e3b234c9a420f8305c535a3132b60a9b889c06a5da1f851cf43451"
+    },
+    {
+      "issue_id": "2026-10-03",
+      "revision": 1,
+      "title": "Weekly AI & Agentic Systems Digest — September 27–October 3, 2026",
+      "coverage": {
+        "start": "2026-09-27",
+        "end": "2026-10-03"
+      },
+      "published_at": "2026-10-03T12:00:52+03:00",
+      "path": "issues/2026-10-03.md",
+      "content_hash": "661bf43b7f9bd6423e0c64d3e2c40eae9e3896647ea03dfe21e5fb5a6f5d4d58"
+    },
+    {
+      "issue_id": "2026-09-22",
+      "revision": 2,
+      "title": "Weekly AI & Agentic Systems Digest — September 16–22, 2026",
+      "coverage": {
+        "start": "2026-09-16",
+        "end": "2026-09-22"
+      },
+      "published_at": "2026-09-22T21:15:41+03:00",
+      "path": "issues/2026-09-22.md",
+      "content_hash": "2d92ca9d395a1e7ad0c66093f43bf94c72fe33b2bced07e56b46a50134c26cc8"
+    }
+  ]
+}
