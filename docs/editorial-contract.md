@@ -541,6 +541,14 @@ An issue is publishable only when every blocking item passes. Record reviewer in
 
 ---
 
+# Website and Telegram presentation — AI & Ops Weekly
+
+Keep the newsletter.v1 schema and all review gates. Lead with the strongest operational question or finding in a short, specific issue title, not a repeated date banner. Put the three most important developments first and make their titles stand alone as a 60-second briefing. Write a two-sentence summary including why the reader should care. Start each recommended_action with exactly one editorial verdict (Adopt:, Evaluate:, Watch:, Skip:) and follow it with a concrete, evidence-backed action. Never infer readiness from GA alone. Separate recommendations from release facts.
+
+Lead bring_to_work with one high-value, bounded action using the existing effort, fit (expected benefit), what (a practical example), and next_step fields. Use subsequent entries for Weekend Lab: safe, reproducible non-production experiments with a checkable result. Seek useful automation and self-hosting coverage alongside AI, cloud and DevOps; omit unsupported categories rather than padding. Keep personal systems, hostnames and secrets private. In Telegram open with AI & Ops Weekly, the three takeaways and one action, then the existing required sections without repeating prose. Include the current public issue link on successful deployment.
+
+The existing submission CLI now also renders GitHub Pages. After publish or an idempotent retry, confirm pages_commit, the correct public manifest revision, HTML edition, homepage and RSS before calling web publication verified. Allow for Pages build latency. If this fails, deliver Telegram with an accurate web failure note. Do not create another schedule or edit published artifacts.
+
 # 13. Release rule
 
 **Do not publish** if any blocker remains unchecked.

@@ -60,7 +60,12 @@ async function main() {
   const response = await fetch(request.url, request.options);
   const body = await response.text();
   if (!response.ok) throw new Error(`Publisher returned HTTP ${response.status}: ${body}`);
-  console.log(JSON.stringify(decodePublisherResponse(body), null, 2));
+  const result = decodePublisherResponse(body);
+  if (publish) {
+    const {ready,release} = await import('./pages-release.mjs');
+    if (ready(publish,result,issue)) result.pages_commit = await release(issue);
+  }
+  console.log(JSON.stringify(result, null, 2));
 }
 
 if (isDirectExecution(import.meta.url, process.argv[1])) {

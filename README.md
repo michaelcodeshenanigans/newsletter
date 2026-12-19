@@ -1,4 +1,14 @@
-# Weekly AI & Agentic Systems Newsletter
+# AI & Ops Weekly
+
+## Web edition (V2)
+
+`main` holds the editorial record, including n8n’s fallback homepage. GitHub Pages serves the root of `gh-pages`, not that fallback. No second scheduler: after a matched n8n `published` or `idempotent_noop` response, the submission CLI fetches `origin/main`, builds the manifest-selected revisions with the committed renderer and pushes a static tree only if changed. A dry-run never deploys. The submitting host needs Git push permission and an up-to-date checkout. Do not edit the generated branch by hand.
+
+- Test: `npm test`. Preview: `node scripts/pages-release.mjs` prints a temporary web root.
+- Rebuild after a template change or repair a failed Pages push: `node scripts/pages-release.mjs --publish`. Verify the live HTML and feed after Pages completes. This does not resubmit an issue or send Telegram.
+- Revert the Pages source to `main` / root to serve the original Markdown archive. Prior revision artifacts remain in `main`.
+- Search and theme work without external services. Bookmarks live in this browser only. Covers and publisher marks are generated SVG illustrations, not official endorsements.
+
 
 A weekly, source-grounded briefing for AI innovation and engineering leads working with AWS Bedrock and adjacent agentic infrastructure.
 
