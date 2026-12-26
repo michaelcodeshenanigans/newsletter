@@ -2,6 +2,18 @@
   "version": 1,
   "issues": [
     {
+      "issue_id": "2026-12-26",
+      "revision": 1,
+      "title": "Runtime controls move closer to agent execution",
+      "coverage": {
+        "start": "2026-12-20",
+        "end": "2026-12-26"
+      },
+      "published_at": "2026-12-26T12:00:00+02:00",
+      "path": "issues/2026-12-26.md",
+      "content_hash": "17c59bf9a2ae62c72188866a823c8018c0d3b49dc21ef012488968ba9f6f3315"
+    },
+    {
       "issue_id": "2026-12-19",
       "revision": 1,
       "title": "Weekly AI & Agentic Systems Digest — December 13–19, 2026",
